@@ -1,5 +1,3 @@
-# Bundling sillytavern-utils Styles with Webpack
-
 This document explains how to properly bundle CSS from the `sillytavern-utils` library into a single CSS file using Webpack, which is especially useful when you want to combine your project's CSS with styles from `sillytavern-utils`.
 
 ## The Problem
