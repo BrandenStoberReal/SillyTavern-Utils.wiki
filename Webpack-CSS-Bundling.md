@@ -1,5 +1,5 @@
 ## Overview
-This documentation explains the recommended approach for loading CSS files in SillyTavern extensions using the Webpack-based build system. The approach demonstrated in this Outfit Tracking Extension serves as a best practice for extension developers.
+This documentation explains the recommended approach for loading CSS files in SillyTavern extensions using the Webpack-based build system. If your extension uses the Webpack bundler, **this is required for UI styles to function properly!**
 
 ## Prerequisites
 
