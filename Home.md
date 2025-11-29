@@ -17,7 +17,7 @@ SillyTavern-Utils provides a collection of utilities to help developers build ex
 To use SillyTavern-Utils in your extension:
 
 ```bash
-npm install @your-namespace/sillytavern-utils
+npm install sillytavern-utils
 ```
 
 Or include it directly in your extension file:
