@@ -1,5 +1,3 @@
-# ValueTracker API Utility Documentation
-
 The ValueTracker API utility provides a comprehensive wrapper for interacting with the ValueTracker plugin API in
 SillyTavern. This utility simplifies operations for tracking and managing character-related values, instances, and data.
 
