@@ -88,9 +88,9 @@ Register the settings panel with SillyTavern:
 
 ```typescript
 import { registerSettingsPanel } from 'sillytavern-utils';
-import { getLogger } from 'sillytavern-utils';
+import { Logger } from 'sillytavern-utils';
 
-const logger = getLogger('MyExtension');
+const logger = new Logger({ prefix: 'MyExtension' });
 
 registerSettingsPanel(
     settingsManager,
@@ -110,7 +110,8 @@ registerSettingsPanel(
 ## Example Complete Implementation
 
 ```typescript
-import { SettingsManager, createSettingsSchema, registerSettingsPanel, getLogger } from 'sillytavern-utils';
+import { SettingsManager, createSettingsSchema, registerSettingsPanel } from 'sillytavern-utils';
+import { Logger } from 'sillytavern-utils';
 
 // Define schema
 const mySchema = createSettingsSchema({
@@ -141,8 +142,8 @@ const mySchema = createSettingsSchema({
 // Create settings manager
 const settingsManager = new SettingsManager(mySchema, 'MyExtension');
 
-// Get logger
-const logger = getLogger('MyExtension');
+// Create logger instance
+const logger = new Logger({ prefix: 'MyExtension' });
 
 // Register settings panel with SillyTavern
 registerSettingsPanel(settingsManager, 'my-extension', 'My Extension', logger);
@@ -152,11 +153,11 @@ function doSomething() {
     const debugMode = settingsManager.get('debugMode');
     const apiEndpoint = settingsManager.get('apiEndpoint');
     const maxRetries = settingsManager.get('maxRetries');
-    
+
     if (debugMode) {
         logger.info('Debug mode is enabled');
     }
-    
+
     // Use the settings values in your logic
 }
 ```
