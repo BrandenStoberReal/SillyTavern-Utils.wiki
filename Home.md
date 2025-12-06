@@ -4,7 +4,7 @@ Welcome to the documentation for SillyTavern-Utils, a comprehensive utility libr
 
 - [[Logging-Utility|Logging Utility]]
 - [[UI-Utility|UI Utility]]
-- [[ValueTracker-Utility|ValueTracker API Utility]]
+- [[ValueTracker-Utility|ValueTracker Utility]]
 - [[Context-Utility|Context Utility]]
 - [[Settings-Utility|Settings Utility]]
 
