@@ -21,6 +21,20 @@ A custom error class for ValueTracker API errors:
 ## ValueTrackerAPI Class
 Main API class for interacting with the ValueTracker plugin.
 
+### Caching
+
+The `ValueTrackerAPI` class includes an automatic caching mechanism for GET requests to improve performance and reduce
+the number of API calls. By default, responses are cached for 5 minutes. The following methods are cached:
+
+- `getAllCharacters()`
+- `getCharacter(id)`
+- `getAllInstancesForCharacter(characterId)`
+- `getInstance(id)`
+- `getInstanceData(id)`
+- `getInstanceDataKey(id, key)`
+
+The cache can be cleared manually using the `clearCache()` method.
+
 ### Constructor
 ```typescript
 new ValueTrackerAPI(extensionId?)
@@ -72,7 +86,8 @@ new ValueTrackerAPI(extensionId?)
 The default instance is available as `valueTrackerAPI`.
 
 ### Convenience Functions
-- `initializeValueTrackerAPI(extensionId)`: Initialize the ValueTracker API with an extension ID
+
+- `initializeValueTrackerAPI(extensionId)`: Initialize the ValueTracker API with an extension ID and clears the cache.
 - `getValueTrackerExtensionId()`: Get the current extension ID used by the API
 
 ## Examples

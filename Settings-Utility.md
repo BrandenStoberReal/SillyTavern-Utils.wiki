@@ -15,7 +15,8 @@ Defines the supported setting types:
 - `'checkbox'`: Boolean toggle
 - `'textbox'`: Text input
 - `'range'`: Numeric range slider
-- `'button'`: Clickable button
+- `'button'`: Clickable button. Note that the `SettingsManager` only renders the button; you need to add your own event
+  listeners to implement its functionality.
 
 ## SettingDefinition Interface
 
@@ -35,7 +36,8 @@ An index signature interface that maps setting keys to their definitions.
 
 ## SettingsManager Class
 
-Manages extension settings with type-safe access and UI rendering.
+Manages extension settings with type-safe access and UI rendering. Settings are loaded automatically on instantiation
+and saved automatically (using `saveSettingsDebounced()`) whenever `set()` is called.
 
 ### Constructor
 
@@ -49,12 +51,14 @@ new SettingsManager(defaultSettings, moduleName)
 
 - `get(key)`: Gets the value of a setting
 - `set(key, value)`: Sets the value of a setting and saves it
-- `render(container)`: Renders the settings UI to the specified container
+- `render(container)`: Renders the settings UI to a collapsible group within the specified container
 
 ## Helper Functions
 
 - `createSettingsSchema(schema)`: Helper function to create a settings schema with proper typing
-- `registerSettingsPanel(settingsManager, extensionId, extensionName, logger?)`: Registers a settings panel in the SillyTavern settings UI
+- `registerSettingsPanel(settingsManager, extensionId, extensionName, logger?)`: Registers a settings panel in the
+  SillyTavern settings UI. This function will wait for the SillyTavern `APP_READY` event before rendering the settings.
+  It uses jQuery to append the settings panel to the DOM.
 
 The Settings utility automatically handles saving and loading settings from SillyTavern's extension settings.
 

@@ -40,6 +40,8 @@ Configuration for header buttons:
 - `iconName`: Name of the Font Awesome icon
 - `title`: Tooltip text for the button
 - `position`: Position of the button ('first', 'last', or a numeric index)
+- `iconVariant`: The variant of the Font Awesome icon to use (e.g., 'solid', 'regular', 'light', 'duotone', 'thin').
+  Defaults to 'solid'.
 
 ### Component Creation Functions
 
@@ -55,15 +57,20 @@ Configuration for header buttons:
 #### Input Components
 - `AddCheckbox(parent, options, callback)`: Adds a checkbox element to the specified parent element
 - `AddTextbox(parent, options, callback)`: Adds a textbox element to the specified parent element
-- `AddRange(parent, options, callback)`: Adds a range slider element to the specified parent element
+- `AddRange(parent, options, callback)`: Adds a range slider element to the specified parent element, and displays the
+  current value next to it.
 - `AddButton(parent, options, callback)`: Adds a button element to the specified parent element
 - `AddIconButton(parent, options, callback)`: Adds an icon button element to the specified parent element
 
 #### Icon Components
-- `createIcon(iconName, iconClass?)`: Creates an icon element using Font Awesome classes
+
+- `createIcon(iconName, iconClass?, iconVariant?)`: Creates an icon element using Font Awesome classes
 
 #### Header Components
-- `AddHeaderButton(options)`: Adds a header button with a drawer functionality to the top header
+
+- `AddHeaderButton(options)`: Adds a header button with a drawer functionality to the top header. When the button's
+  drawer is opened, any other open drawers will be closed. The position of the button can be specified as 'first', '
+  last', or a numeric index. If no position is specified, it will be prepended to the header.
   - Returns: `{content: HTMLElement, remove: () => void}` - An object containing the drawer content element and a function to remove the button
 
 ## Slash Commands Utility
@@ -78,12 +85,13 @@ new SlashCommandsUtil(options?)
 Options can include:
 - `logger`: Custom logger instance
 - `prefix`: Logger prefix (default: 'SlashCommandsUtil')
+- `prefix`: Logger prefix (default: 'SlashCommandsUtil')
 
 #### Methods
 - `registerSlashCommand(name, callback, options?)`: Register a new slash command
   - Parameters:
     - `name`: The command name (without the slash)
-    - `callback`: The function to execute when the command is called
+    - `callback`: The function to execute when the command is called. Can return a `string` or a `Promise<string>`.
     - `options`: Configuration options for the command (aliases, returns, helpString, helpStringShort)
   - Returns: boolean indicating success
 
@@ -96,7 +104,7 @@ Options can include:
 - `unregisterMultipleSlashCommands(names)`: Unregister multiple slash commands at once
   - Returns: `{ success: number, failed: number, failedCommands: string[] }`
 
-- `getAllCommands()`: Get all registered slash commands
+- `getAllCommands()`: Get all registered slash commands. Returns an array of `SillyTavern.SlashCommand` objects.
 
 The default instance is available as `slashCommandsUtil`.
 

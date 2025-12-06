@@ -38,10 +38,14 @@ new Logger(options?: LoggerOptions)
 
 ### Methods
 
-- `debug(message, ...optionalParams)`: Logs a debug message if the current log level allows it
-- `info(message, ...optionalParams)`: Logs an info message if the current log level allows it
-- `warn(message, ...optionalParams)`: Logs a warning message if the current log level allows it
-- `error(message, ...optionalParams)`: Logs an error message if the current log level allows it
+- `debug(message, ...optionalParams)`: Logs a formatted debug message to the console (including timestamp, prefix, and
+  level) if the current log level allows it
+- `info(message, ...optionalParams)`: Logs a formatted info message to the console (including timestamp, prefix, and
+  level) if the current log level allows it
+- `warn(message, ...optionalParams)`: Logs a formatted warning message to the console (including timestamp, prefix, and
+  level) if the current log level allows it
+- `error(message, ...optionalParams)`: Logs a formatted error message to the console (including timestamp, prefix, and
+  level) if the current log level allows it
 - `setLevel(level)`: Sets the log level for this logger instance
 - `setPrefix(prefix)`: Sets the prefix for this logger instance
 - `static getDefaultLogLevel()`: Gets the default log level used when creating new Logger instances
