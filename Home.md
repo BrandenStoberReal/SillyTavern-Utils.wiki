@@ -2,11 +2,11 @@ Welcome to the documentation for SillyTavern-Utils, a comprehensive utility libr
 
 ## Table of Contents
 
-- [Logging Utility](./Logging-Utility.md)
-- [UI Utility](./UI-Utility.md)
-- [ValueTracker API Utility](./ValueTracker-Utility.md)
-- [Context Utility](./Context-Utility.md)
-- [Settings Utility](./Settings-Utility.md)
+- [[Logging-Utility|Logging Utility]]
+- [[UI-Utility|UI Utility]]
+- [[ValueTracker-Utility|ValueTracker API Utility]]
+- [[Context-Utility|Context Utility]]
+- [[Settings-Utility|Settings Utility]]
 
 ## Overview
 
