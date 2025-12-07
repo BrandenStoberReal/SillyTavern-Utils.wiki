@@ -10,6 +10,8 @@ The UI utility provides helper functions for creating HTML elements and managing
 
 ## HTML Components
 
+All icons used throughout the UI components are sourced from the Font Awesome library.
+
 ### Options Interfaces
 
 Different interfaces define the configuration options for various UI components:
