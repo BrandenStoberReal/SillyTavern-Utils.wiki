@@ -1,8 +1,11 @@
-The Character utility provides helper functions for managing and interacting with character data in SillyTavern.
+The Character utility provides helper functions for managing and interacting with character data in SillyTavern. This
+utility features the CharacterUtil class for high-level operations and the SillyTavernCharacter class that can be
+instantiated with either a GUID or legacy character array index.
 
 ## Table of Contents
 
 - [CharacterUtil Class](#characterutil-class)
+- [SillyTavernCharacter Class](#sillytaverncharacter-class)
 - [Methods](#methods)
 - [Examples](#examples)
 
@@ -18,180 +21,151 @@ new CharacterUtil()
 
 The default instance is available as `characterUtil`.
 
+## SillyTavernCharacter Class
+
+The SillyTavernCharacter class is a wrapper that provides utility methods for interacting with character data. It can be
+instantiated with either a GUID string or a legacy character array index, making it flexible for both new and legacy
+code.
+
+### Constructor
+
+```typescript
+new SillyTavernCharacter(identifier, character ?)
+```
+
+- `identifier`: Either a GUID string or a legacy character array index
+- `character?`: Optional pre-fetched character object
+
 ## Methods
 
-- `getCharacterByGuid(guid)`: Retrieves a character by its unique GUID.
-- `getCurrentCharacter()`: **(Deprecated)** Gets the currently selected character. It's recommended to use `getCurrentCharacterGuid` and `getCharacterByGuid` for better stability.
-- `getCurrentCharacterGuid()`: Gets the GUID of the currently selected character.
-- `getOrGenerateCharacterGuid(character)`: Gets the GUID for a character, generating and binding one if it doesn't exist.
-- `getCharacterMetadata(guid)`: Gets the entire extension metadata object for a character by its GUID.
-- `setCharacterMetadataValue(guid, key, value)`: Sets a specific key-value pair in a character's metadata.
-- `getCharacterMetadataValue(guid, key)`: Gets a specific value from a character's metadata by key.
-- `removeCharacterMetadata(guid, key)`: Removes a specific key from a character's metadata.
-- `updateCharacterMetadata(guid, updates)`: Updates multiple key-value pairs in a character's metadata at once.
-- `clearCharacterMetadata(guid)`: Clears all metadata for a character except for the GUID.
-- `hasCharacterMetadataKey(guid, key)`: Checks if a specific key exists in a character's metadata.
+### CharacterUtil Methods
+
+- `fetchCharacter(identifier)`: Fetches a SillyTavernCharacter instance by GUID or legacy character array index.
+- `getCurrentCharacter()`: Gets the currently selected character object.
+
+### SillyTavernCharacter Methods
+
+- `getCharacter()`: Gets the character object.
+- `getOrGenerateGuid()`: Gets the GUID for the character, generating and binding one if it doesn't exist.
+- `getLegacyIndex()`: Gets the character's legacy array index.
+- `exists()`: Checks if the character exists.
+- `getName()`: Gets the character's name.
+- `getMetadata()`: Gets the character's metadata.
+- `getMetadataValue(key)`: Gets a specific metadata value by key.
+- `setMetadataValue(key, value)`: Sets a specific metadata value.
 
 ## Examples
 
-### Getting the Current Character
+### Creating Character Instances
 
 ```typescript
 import { characterUtil } from 'sillytavern-utils';
 
-async function logCurrentCharacter() {
-    const guid = await characterUtil.getCurrentCharacterGuid();
-    if (guid) {
-        const character = await characterUtil.getCharacterByGuid(guid);
-        if (character) {
-            console.log('Current character:', character.name);
-            console.log('Description:', character.description);
-        }
-    } else {
-        console.log('No character is currently selected.');
-    }
-}
+// Create a character instance by GUID
+const characterByGuid = characterUtil.fetchCharacter('unique-character-guid');
 
-logCurrentCharacter();
+// Create a character instance by legacy index
+const characterByIndex = characterUtil.fetchCharacter(0); // First character in array
+
+// Create a character instance from active character
+const characterByCurrent = characterUtil.getCurrentCharacter();
 ```
 
-### Working with Character Extension Data
+### Managing Character Data
 
-This example demonstrates how to save and retrieve custom data associated with a character using their GUID and the new
-metadata functions.
+Each SillyTavernCharacter instance manages its own character data. This example demonstrates how to work with data for a
+single character instance.
 
 ```typescript
-import { characterUtil } from 'sillytavern-utils';
+import {characterUtil, contextUtil} from 'sillytavern-utils';
 
-async function manageCharacterNotes() {
-    const guid = await characterUtil.getCurrentCharacterGuid();
-    if (!guid) {
+async function manageIndividualCharacter() {
+    const currentCharacter = await characterUtil.getCurrentCharacter();
+    if (!currentCharacter) {
         console.log('No character selected.');
         return;
     }
 
+    // Find the index of the current character in the character array
+    const characters = await contextUtil.getCharacters();
+    const currentCharacterIndex = characters.indexOf(currentCharacter);
+
+    if (currentCharacterIndex === -1) {
+        console.log('Current character not found in character list.');
+        return;
+    }
+
+    // Each SillyTavernCharacter instance represents one specific character
+    const characterInstance = characterUtil.fetchCharacter(currentCharacterIndex);
+
+    // All operations on this instance affect only the character it represents
+    console.log('Character exists:', await characterInstance.exists());
+    console.log('Character name:', await characterInstance.getName());
+
+    // Set custom metadata for this specific character instance
     const noteKey = 'my_custom_notes';
     const newNote = 'This character has a secret alliance with the rebels.';
+    await characterInstance.setMetadataValue(noteKey, newNote);
 
-    // Set a custom note using the new metadata function
-    await characterUtil.setCharacterMetadataValue(guid, noteKey, newNote);
-    console.log('Note saved.');
-
-    // Retrieve the custom note using the new metadata function
-    const savedNote = await characterUtil.getCharacterMetadataValue(guid, noteKey);
+    // Retrieve the custom metadata from this specific character instance
+    const savedNote = await characterInstance.getMetadataValue(noteKey);
     console.log('Retrieved note:', savedNote);
 }
 
-manageCharacterNotes();
+manageIndividualCharacter();
 ```
 
-### Generating a Unique ID for a Character
+### Working with Multiple Character Instances
 
-This example shows how to get a persistent unique identifier for the current character.
+This example demonstrates how different SillyTavernCharacter instances maintain separate data contexts.
 
 ```typescript
 import { characterUtil } from 'sillytavern-utils';
 
-async function getCharacterGuid() {
-    const guid = await characterUtil.getCurrentCharacterGuid();
-    if (guid) {
-        console.log(`The GUID for the current character is: ${guid}`);
-    } else {
-        console.log('No character selected.');
-    }
+async function workWithMultipleInstances() {
+    // Create instances for different characters using GUIDs
+    const heroCharacter = characterUtil.fetchCharacter('hero-character-guid');
+    const villainCharacter = characterUtil.fetchCharacter('villain-character-guid');
+
+    // Create instances using legacy indices
+    const firstCharacter = characterUtil.fetchCharacter(0);  // First character in array
+    const secondCharacter = characterUtil.fetchCharacter(1); // Second character in array
+
+    // Each instance maintains its own data context
+    console.log('Hero name:', await heroCharacter.getName());
+    console.log('Villain name:', await villainCharacter.getName());
+
+    // Setting data on one instance doesn't affect others
+    await heroCharacter.setMetadataValue('allies', ['other_hero_1', 'other_hero_2']);
+    await villainCharacter.setMetadataValue('allies', ['other_villain_1', 'other_villain_2']);
+
+    console.log('Hero allies:', await heroCharacter.getMetadataValue('allies'));
+    console.log('Villain allies:', await villainCharacter.getMetadataValue('allies'));
 }
 
-getCharacterGuid();
+workWithMultipleInstances();
 ```
 
-### Generating a GUID for any Character Object
+### Generating GUIDs with Character Instances
 
-If you have a character object (for example, from iterating through `contextUtil.getCharacters()`), you can get or generate a GUID for it.
+Each character instance can generate or retrieve its own unique identifier.
 
 ```typescript
-import { characterUtil, contextUtil } from 'sillytavern-utils';
+import {contextUtil, characterUtil} from 'sillytavern-utils';
 
-async function generateGuidsForAllCharacters() {
+async function generateGuidsForCharacters() {
     const characters = await contextUtil.getCharacters();
-    for (const character of characters) {
-        const guid = await characterUtil.getOrGenerateCharacterGuid(character);
-        console.log(`Character ${character.name} has GUID: ${guid}`);
+
+    // Process each character individually using its own instance
+    for (let i = 0; i < characters.length; i++) {
+        // Each character instance handles its own GUID independently
+        const characterInstance = characterUtil.fetchCharacter(i);
+
+        // This gets or generates a GUID specifically for this instance's character
+        const guid = await characterInstance.getOrGenerateGuid();
+        console.log(`Character ${characters[i].name} has GUID: ${guid}`);
     }
 }
 
-generateGuidsForAllCharacters();
-```
-
-### Working with Character Metadata
-
-This example demonstrates how to work with character metadata using the new metadata functions.
-
-```typescript
-import { characterUtil } from 'sillytavern-utils';
-
-async function manageCharacterMetadata() {
-    const guid = await characterUtil.getCurrentCharacterGuid();
-    if (!guid) {
-        console.log('No character selected.');
-        return;
-    }
-
-    // Set individual metadata values
-    await characterUtil.setCharacterMetadataValue(guid, 'favorite_color', 'blue');
-    await characterUtil.setCharacterMetadataValue(guid, 'win_count', 5);
-    console.log('Metadata values set.');
-
-    // Get a specific metadata value
-    const favoriteColor = await characterUtil.getCharacterMetadataValue(guid, 'favorite_color');
-    console.log('Favorite color:', favoriteColor);
-
-    // Check if a metadata key exists
-    const hasWinCount = await characterUtil.hasCharacterMetadataKey(guid, 'win_count');
-    console.log('Has win count:', hasWinCount);
-
-    // Update multiple metadata values at once
-    const updates = {
-        'last_encountered': new Date().toISOString(),
-        'is_friendly': true,
-        'quest_status': 'in_progress'
-    };
-    await characterUtil.updateCharacterMetadata(guid, updates);
-    console.log('Multiple metadata values updated.');
-
-    // Get the entire metadata object
-    const metadata = await characterUtil.getCharacterMetadata(guid);
-    console.log('Full metadata:', metadata);
-
-    // Remove a specific metadata key
-    await characterUtil.removeCharacterMetadata(guid, 'quest_status');
-    console.log('Quest status removed.');
-}
-
-manageCharacterMetadata();
-```
-
-### Clearing Character Metadata
-
-This example shows how to clear all metadata from a character while preserving its GUID.
-
-```typescript
-import { characterUtil } from 'sillytavern-utils';
-
-async function clearCharacterMetadata() {
-    const guid = await characterUtil.getCurrentCharacterGuid();
-    if (!guid) {
-        console.log('No character selected.');
-        return;
-    }
-
-    // Clear all metadata except for the GUID
-    const success = await characterUtil.clearCharacterMetadata(guid);
-    if (success) {
-        console.log('Character metadata cleared successfully, GUID preserved.');
-    } else {
-        console.log('Failed to clear character metadata.');
-    }
-}
-
-clearCharacterMetadata();
+generateGuidsForCharacters();
 ```
