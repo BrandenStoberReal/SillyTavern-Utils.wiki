@@ -44,7 +44,8 @@ new SillyTavernCharacter(identifier)
 
 ### SillyTavernCharacter Methods
 
-- `getCharacter()`: Gets the character object.
+- `getCharacter()`: Gets the character object. This is primarily used internally and should seldom need to be manually
+  invoked.
 - `getOrGenerateGuid()`: Gets the GUID for the character, generating and binding one if it doesn't exist.
 - `getLegacyIndex()`: Gets the character's legacy array index.
 - `exists()`: Checks if the character exists.
