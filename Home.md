@@ -8,6 +8,7 @@ Welcome to the documentation for SillyTavern-Utils, a comprehensive utility libr
 - [[Context-Utility|Context Utility]]
 - [[Settings-Utility|Settings Utility]]
 - [[Character-Utility|Character Utility]]
+- [[Chat-Utility|Chat Utility]]
 
 ## Overview
 
