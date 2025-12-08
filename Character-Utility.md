@@ -53,6 +53,7 @@ new SillyTavernCharacter(identifier)
 - `getMetadata()`: Gets the character's metadata.
 - `getMetadataValue(key)`: Gets a specific metadata value by key.
 - `setMetadataValue(key, value)`: Sets a specific metadata value.
+- `setMultipleMetadataValues(metadata)`: Sets multiple metadata values at once using an object of key-value pairs.
 
 ## Examples
 
@@ -144,6 +145,62 @@ async function workWithMultipleInstances() {
 }
 
 workWithMultipleInstances();
+
+###
+Setting
+Multiple
+Metadata
+Values
+at
+Once
+
+This
+example
+demonstrates
+how
+to
+set
+multiple
+metadata
+values
+simultaneously
+using the
+setMultipleMetadataValues
+method.
+
+    ```typescript
+import { characterUtil } from 'sillytavern-utils';
+
+async function setMultipleMetadataExample() {
+    const currentCharacter = await characterUtil.getCurrentCharacter();
+    if (!currentCharacter) {
+        console.log('No character selected.');
+        return;
+    }
+
+    // Create a character instance
+    const characterInstance = characterUtil.fetchCharacter(await currentCharacter.getLegacyIndex());
+
+    // Set multiple metadata values at once
+    const multipleMetadata = {
+        'allies': ['ally1', 'ally2', 'ally3'],
+        'enemies': ['enemy1', 'enemy2'],
+        'location': 'Capital City',
+        'quest_status': 'Active',
+        'custom_notes': 'This character has special abilities.'
+    };
+
+    await characterInstance.setMultipleMetadataValues(multipleMetadata);
+
+    // Verify the values were set
+    console.log('Allies:', await characterInstance.getMetadataValue('allies'));
+    console.log('Enemies:', await characterInstance.getMetadataValue('enemies'));
+    console.log('Location:', await characterInstance.getMetadataValue('location'));
+    console.log('Quest Status:', await characterInstance.getMetadataValue('quest_status'));
+    console.log('Custom Notes:', await characterInstance.getMetadataValue('custom_notes'));
+}
+
+setMultipleMetadataExample();
 ```
 
 ### Generating GUIDs with Character Instances
