@@ -25,7 +25,7 @@ The default instance is available as `characterUtil`.
 - `getCurrentCharacterGuid()`: Gets the GUID of the currently selected character.
 - `getOrGenerateCharacterGuid(character)`: Gets the GUID for a character, generating and binding one if it doesn't exist.
 - `getCharacterMetadata(guid)`: Gets the entire extension metadata object for a character by its GUID.
-- `setCharacterMetadata(guid, key, value)`: Sets a specific key-value pair in a character's metadata.
+- `setCharacterMetadataValue(guid, key, value)`: Sets a specific key-value pair in a character's metadata.
 - `getCharacterMetadataValue(guid, key)`: Gets a specific value from a character's metadata by key.
 - `removeCharacterMetadata(guid, key)`: Removes a specific key from a character's metadata.
 - `updateCharacterMetadata(guid, updates)`: Updates multiple key-value pairs in a character's metadata at once.
@@ -74,7 +74,7 @@ async function manageCharacterNotes() {
     const newNote = 'This character has a secret alliance with the rebels.';
 
     // Set a custom note using the new metadata function
-    await characterUtil.setCharacterMetadata(guid, noteKey, newNote);
+    await characterUtil.setCharacterMetadataValue(guid, noteKey, newNote);
     console.log('Note saved.');
 
     // Retrieve the custom note using the new metadata function
@@ -137,8 +137,8 @@ async function manageCharacterMetadata() {
     }
 
     // Set individual metadata values
-    await characterUtil.setCharacterMetadata(guid, 'favorite_color', 'blue');
-    await characterUtil.setCharacterMetadata(guid, 'win_count', 5);
+    await characterUtil.setCharacterMetadataValue(guid, 'favorite_color', 'blue');
+    await characterUtil.setCharacterMetadataValue(guid, 'win_count', 5);
     console.log('Metadata values set.');
 
     // Get a specific metadata value
