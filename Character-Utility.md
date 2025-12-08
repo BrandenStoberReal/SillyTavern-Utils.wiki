@@ -145,30 +145,13 @@ async function workWithMultipleInstances() {
 }
 
 workWithMultipleInstances();
+```
 
-###
-Setting
-Multiple
-Metadata
-Values
-at
-Once
+### Setting Multiple Metadata Values at Once
 
-This
-example
-demonstrates
-how
-to
-set
-multiple
-metadata
-values
-simultaneously
-using the
-setMultipleMetadataValues
-method.
+This example demonstrates how to set multiple metadata values simultaneously using the setMultipleMetadataValues method.
 
-    ```typescript
+```typescript
 import { characterUtil } from 'sillytavern-utils';
 
 async function setMultipleMetadataExample() {
