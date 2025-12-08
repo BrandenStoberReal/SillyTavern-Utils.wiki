@@ -30,11 +30,10 @@ code.
 ### Constructor
 
 ```typescript
-new SillyTavernCharacter(identifier, character ?)
+new SillyTavernCharacter(identifier)
 ```
 
 - `identifier`: Either a GUID string or a legacy character array index
-- `character?`: Optional pre-fetched character object
 
 ## Methods
 
